@@ -1,28 +1,30 @@
 from langchain.agents import create_agent
-from langchain.chat_models import init_chat_model
+from langchain_mistralai.chat_models import ChatMistralAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from tools import web_search, scrape_url
+from tools import web_search , scrape_url 
 from dotenv import load_dotenv
 
 load_dotenv()
 
-# load model
-llm = init_chat_model(model="mistral-small", temperature=0)
+#model setup 
+llm = ChatMistralAI(model="mistral-small-latest",temperature=0.5
+                    )
 
-# 1st  agent
+
+#1st agent 
 def build_search_agent():
     return create_agent(
-        model=llm,
-        tools=[web_search]
+        model = llm,
+        tools= [web_search]
     )
 
+#2nd agent 
 
-# 2nd agent
 def build_reader_agent():
     return create_agent(
-        model=llm,
-        tools=[scrape_url]
+        model = llm,
+        tools = [scrape_url]
     )
 
 
